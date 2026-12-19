@@ -66,8 +66,8 @@ function tickOneSecond(){
    ============================================ */
 
 var PAGES=['','dresscodea','budgeta','timinga','parkinga','mannersa','nearbya','comparea','legala'];
-var PAGE_NAMES=['가이드','드레스코드','예산','시간대','주차','매너','주변코스','비교'];
-var PAGE_ICONS=['📖','👔','💰','⏰','🚗','🤝','🍻','⚔️'];
+var PAGE_NAMES=['가이드','드레스코드','예산','시간대','주차','매너','주변코스','비교','합법 운영'];
+var PAGE_ICONS=['📖','👔','💰','⏰','🚗','🤝','🍻','⚔️','⚖️'];
 var NEXT_MAP={dresscodea:'budgeta',budgeta:'timinga',timinga:'parkinga',parkinga:'mannersa',mannersa:'nearbya',nearbya:'comparea'};
 
 /* ---- 주소 등록표 (2026-09-12) ----
@@ -76,9 +76,20 @@ var NEXT_MAP={dresscodea:'budgeta',budgeta:'timinga',timinga:'parkinga',parkinga
    크롤러는 그 쪽을, 켠 사람은 홈을 보게 됐다(2026-09-12 라이브 실측 8쪽).
    이름 ↔ 실제 주소를 여기 한 곳에서 잇는다. 주소 자체는 바꾸지 않는다. */
 var PAGE_BASE='/area/';
-function pagePath(page){return page?PAGE_BASE+page+'/':'/';}
+/* 2026-12-20 — 실제 주소는 끝에 번호가 붙는다(/area/dresscodea-3/). 번호 없는 주소는 404 라서
+   이 문서의 메뉴 링크에서 실제 주소를 읽는다(주소 끝 번호가 바뀌어도 링크가 같이 바뀐다). */
+function pagePath(page){
+  if(!page)return '/';
+  var as=document.querySelectorAll('a[href^="'+PAGE_BASE+page+'"]');
+  var re=new RegExp('^'+PAGE_BASE+page+'(-\\d+)?/$');
+  for(var i=0;i<as.length;i++){var h=as[i].getAttribute('href');if(re.test(h))return h;}
+  return PAGE_BASE+page+'/';
+}
 
 var visitedPages=JSON.parse(localStorage.getItem('ucn_visited')||'[]');
+/* 2026-12-20 — 지금 있는 여덟 쪽만 센다(옛 이름 · 빈 이름이 남아 있으면 9/8 이 된다) */
+if(!Array.isArray(visitedPages))visitedPages=[];
+visitedPages=visitedPages.filter(function(p){return p&&PAGES.indexOf(p)!==-1});
 var totalTime=parseInt(localStorage.getItem('ucn_time')||'0');
 var badges=JSON.parse(localStorage.getItem('ucn_badges')||'[]');
 var startTime=Date.now();
@@ -109,10 +120,12 @@ function go(page,skipPush){
     if(el)el.classList.add('active');
     /* CLS 0: html className 동기화 (page CSS rule 적용 유지) */
     document.documentElement.className='r-'+(page||'main');
-    var idx=PAGES.indexOf(page||'');
-    var links=document.querySelectorAll('.nav-link');
-    if(idx>=0&&links[idx])links[idx].classList.add('active');
-    if(el){
+    /* 2026-12-20 — 메뉴 차례가 PAGES 와 달라졌다(홈 링크가 빠짐). 차례 대신 주소로 고른다. */
+    var cur=pagePath(page);
+    document.querySelectorAll('.nav-link').forEach(function(n){if(n.getAttribute('href')===cur)n.classList.add('active')});
+    /* 2026-12-20 — 쪽마다 정적 HTML 이 제 머리(제목 · 설명 · canonical)를 들고 있다. 이 문서에 쪽이 하나뿐이면
+       머리를 덮어쓰지 않는다(data-desc 가 머리와 달라 설명문이 옛 글로 바뀌는 것을 막는다). */
+    if(el&&document.querySelectorAll('.page').length>1){
       var t=el.getAttribute('data-title'),d=el.getAttribute('data-desc'),og=el.getAttribute('data-og'),hero=el.getAttribute('data-hero'),sub=el.getAttribute('data-sub');
       if(t)document.title=t;
       var dm=document.querySelector('meta[name="description"]');if(dm&&d)dm.setAttribute('content',d);
@@ -182,7 +195,7 @@ function updateExploreTracker(){
   var dots=document.getElementById('exploreDots');
   if(!dots)return;
   dots.innerHTML='';
-  for(var i=0;i<8;i++){
+  for(var i=1;i<=8;i++){ /* 2026-12-20 — 지금 있는 여덟 쪽(홈은 이 묶음이 아니다) */
     var d=document.createElement('div');
     d.className='explore-dot';
     d.textContent=PAGE_ICONS[i];
@@ -370,7 +383,7 @@ function scheduleRandomToast(){
   var delay=30000+Math.random()*60000; // 30~90초 간격
   setTimeout(function(){
     if(document.hidden)return scheduleRandomToast();
-    var unvisited=PAGES.filter(function(p){return visitedPages.indexOf(p)===-1});
+    var unvisited=PAGES.filter(function(p){return p&&visitedPages.indexOf(p)===-1});
     if(unvisited.length>0&&Math.random()>0.5){
       var idx=Math.floor(Math.random()*unvisited.length);
       var pi=PAGES.indexOf(unvisited[idx]);
@@ -398,7 +411,7 @@ function getPageFromPath(){
   var p=location.pathname.replace(/^\//,'').replace(/\/$/,'');
   if(PAGES.indexOf(p)===-1){
     /* 폴더 주소(area/legala)면 마지막 칸으로 한 번 더 맞춰 본다. 2026-09-12 */
-    var last=p.split('/').pop();
+    var last=p.split('/').pop().replace(/-\d+$/,''); /* 2026-12-20 — 주소 끝 번호(-3)를 떼고 맞춘다 */
     p=PAGES.indexOf(last)===-1?'':last;
   }
   return p;
@@ -415,14 +428,14 @@ window.addEventListener('popstate',handleRoute);
 
 /* ---- 내부 검색 엔진 ---- */
 var SEARCH_DATA=[
-  {page:'',icon:'📖',name:'가이드',keywords:'울산챔피언나이트 가이드 입구 첫방문 소개 개요 정보'},
   {page:'dresscodea',icon:'👔',name:'드레스코드',keywords:'울산챔피언나이트 드레스코드 옷 복장 신발 운동화 슬리퍼 셔츠 슬랙스 남자 여자'},
   {page:'budgeta',icon:'💰',name:'예산',keywords:'울산챔피언나이트 예산 가격 돈 비용 입장료 술값 양주 맥주 대리비 카드'},
   {page:'timinga',icon:'⏰',name:'시간대',keywords:'울산챔피언나이트 시간 몇시 금요일 토요일 평일 피크타임 자정 새벽'},
   {page:'parkinga',icon:'🚗',name:'주차·교통',keywords:'울산챔피언나이트 주차 교통 택시 대리운전 버스 카카오택시 대중교통'},
   {page:'mannersa',icon:'🤝',name:'매너',keywords:'울산챔피언나이트 매너 에티켓 룰 춤 사진 촬영 술 테이블'},
   {page:'nearbya',icon:'🍻',name:'주변 코스',keywords:'울산챔피언나이트 주변 코스 1차 다음 자리 고기 삼겹살 해장 국밥 맛집 동선'},
-  {page:'comparea',icon:'⚔️',name:'비교',keywords:'울산챔피언나이트 비교 다른곳 규모 음악 연령대 DJ 시설'}
+  {page:'comparea',icon:'⚔️',name:'비교',keywords:'울산챔피언나이트 비교 다른곳 규모 음악 연령대 DJ 시설'},
+  {page:'legala',icon:'⚖️',name:'합법 운영',keywords:'울산챔피언나이트 합법 운영 정책 사업자 등록 19세 검문 광고 후기 음주운전'}
 ];
 (function(){
   var input=document.getElementById('searchInput');
