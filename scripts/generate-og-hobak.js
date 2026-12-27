@@ -1,6 +1,6 @@
 /**
  * 불광동호박나이트 OG 썸네일 — 1200x1200 (1:1)
- * 네이버/카카오/구글 검색 썸네일용. 닉네임 "손흥민" + 전화번호를 가장 크게 노출.
+ * 네이버/카카오/구글 검색 썸네일용. 닉네임 "광고문의" + 전화번호를 가장 크게 노출.
  * 실행: node scripts/generate-og-hobak.js
  */
 const fs = require('fs');
@@ -28,8 +28,8 @@ const sharp = require('sharp');
 
 const SIZE = 1200;
 const VENUE = '불광동호박나이트';
-const NICK = '손흥민';
-const PHONE = '010-2221-1937';
+const NICK = '광고문의';
+const PHONE = '카톡 besta12';
 const FONT = 'Noto Sans KR';
 const GOLD = '#F5C15E';
 

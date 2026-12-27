@@ -164,7 +164,6 @@ for (const p of PAGES) {
 const RULE = {
   '카카오톡 besta12': ['HOME /', '/place/ulsan-champion-night/'],
   '연락처 삭제(미제휴)': ['/place/changwon-lululala-night/'],
-  '010-2221-1937': ['/place/bulgwang-hobak-night/']
 };
 for (const p of PAGES) {
   const found = [...new Set(p.html.match(/01[016789]-?\d{3,4}-?\d{4}/g) || [])];
