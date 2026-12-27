@@ -14,7 +14,7 @@ const ADVERTISERS = {
   'bulgwang-hobak': { label: '불광동호박나이트 담당자', phone: null },
   'dapsimni-miracle': { label: '답십리미라클나이트 담당자', phone: null },
   'busan-asiad': { label: '부산아시아드나이트 담당자', phone: null },
-  'daejeon-seven': { label: '대전세븐나이트 영탁', phone: '010-7770-0869' },
+  'daejeon-seven': { label: '대전세븐나이트 광고문의', phone: null },
   'seongnam-shampoo': { label: '성남샴푸나이트 이쁜이', phone: '010-3432-4758' },
   'paju-yadang-skydome': { label: '파주야당스카이돔나이트 딸기', phone: '010-3447-0963' }
 };

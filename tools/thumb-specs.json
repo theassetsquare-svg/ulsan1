@@ -175,9 +175,9 @@
     "og": "daejeon-seven-night-og.png",
     "venue": "대전세븐나이트",
     "line1": "대전세븐나이트",
-    "type": "A",
-    "nick": "영탁",
-    "phone": "010-7770-0869"
+    "type": "B",
+    "nick": null,
+    "phone": null
   },
   {
     "file": "night/eunpyeong-night/index.html",
@@ -465,9 +465,9 @@
     "og": "time-daejeon-seven.png",
     "venue": "대전세븐나이트",
     "line1": "대전세븐나이트",
-    "type": "A",
-    "nick": "영탁",
-    "phone": "010-7770-0869"
+    "type": "B",
+    "nick": null,
+    "phone": null
   },
   {
     "file": "time/dapsimni-miracle/index.html",

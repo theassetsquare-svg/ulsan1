@@ -442,50 +442,6 @@
     "bytes": 20397
   },
   {
-    "file": "/og/daejeon-seven-night-og.png",
-    "page": "https://e.nolcool.com/place/daejeon-seven-night/",
-    "venue": "대전세븐나이트",
-    "rule": "A(광고주·전화번호 주인공)",
-    "texts": [
-      {
-        "text": "대전세븐나이트",
-        "widthPx": 648,
-        "heightPx": 95.1,
-        "fontSizePx": 102.3,
-        "scaleX": 1
-      },
-      {
-        "text": "영탁",
-        "widthPx": 486,
-        "heightPx": 172,
-        "fontSizePx": 185.7,
-        "scaleX": 1.4866
-      },
-      {
-        "text": "010-7770-0869",
-        "widthPx": 1015.2,
-        "heightPx": 186,
-        "fontSizePx": 242.2,
-        "scaleX": 0.5875
-      },
-      {
-        "text": "광고문의 카톡 besta12",
-        "widthPx": 594,
-        "heightPx": 56.6,
-        "fontSizePx": 60.9,
-        "scaleX": 1
-      }
-    ],
-    "heroText": "010-7770-0869",
-    "heroWidthPx": 1015.2,
-    "heroHeightPx": 186,
-    "canvas": {
-      "width": 1200,
-      "height": 1200
-    },
-    "bytes": 28927
-  },
-  {
     "file": "/og/eunpyeong-night-og.png",
     "page": "https://e.nolcool.com/area/eunpyeong-night-2/",
     "venue": "은평나이트",
@@ -1474,50 +1430,6 @@
       "height": 1200
     },
     "bytes": 20345
-  },
-  {
-    "file": "/og/time-daejeon-seven.png",
-    "page": "https://e.nolcool.com/place/daejeon-seven-night/",
-    "venue": "대전세븐나이트",
-    "rule": "A(광고주·전화번호 주인공)",
-    "texts": [
-      {
-        "text": "대전세븐나이트",
-        "widthPx": 648,
-        "heightPx": 95.1,
-        "fontSizePx": 102.3,
-        "scaleX": 1
-      },
-      {
-        "text": "영탁",
-        "widthPx": 486,
-        "heightPx": 172,
-        "fontSizePx": 185.7,
-        "scaleX": 1.4866
-      },
-      {
-        "text": "010-7770-0869",
-        "widthPx": 1015.2,
-        "heightPx": 186,
-        "fontSizePx": 242.2,
-        "scaleX": 0.5875
-      },
-      {
-        "text": "광고문의 카톡 besta12",
-        "widthPx": 594,
-        "heightPx": 56.6,
-        "fontSizePx": 60.9,
-        "scaleX": 1
-      }
-    ],
-    "heroText": "010-7770-0869",
-    "heroWidthPx": 1015.2,
-    "heroHeightPx": 186,
-    "canvas": {
-      "width": 1200,
-      "height": 1200
-    },
-    "bytes": 30186
   },
   {
     "file": "/og/time-dapsimni-miracle.png",
